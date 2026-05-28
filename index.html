@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add to cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+        <!-- Product Section -->
+        <div class="product-section">
+            <h1>Product Catalog</h1>
+
+            <div class="controls">
+                <label for="sortBy">Sort By:</label>
+                <select id="sortBy" onchange="sorByFun(event)">
+                    <option value="">Select Field</option>
+                    <option value="title">Title</option>
+                    <option value="price">Price</option>
+                    <option value="rating">Rating</option>
+                </select>
+                <label for="sortOrder">Order:</label>
+                <select id="sortOrder" onchange="sorOrderFun(event)">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thumbnail</th>
+                        <th>Title</th>
+                        <th>SKU</th>
+                        <th>Price ($)</th>
+                        <th>Status</th>
+                        <th>Rating</th>
+                        <th>Discount (%)</th>
+                        <th>Action</th> <!-- New Action Column -->
+                    </tr>
+                </thead>
+                <tbody id="printTable">
+                    <!-- Products will be injected here by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Shopping Cart Section -->
+        <div class="cart-section">
+            <h2>Shopping Cart</h2>
+            <div id="cartItemsList">
+                <!-- Cart items will be injected here -->
+            </div>
+            <div id="cartTotal">
+                Total: $0.00
+            </div>
+            <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+  <script src="script.js"></script>
+</body>
+</html>
